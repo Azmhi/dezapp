@@ -1,0 +1,4 @@
+body{margin:0;font-family:sans-serif;background:#e91e63;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center}
+.tengah h1{font-size:50px;margin:0}
+.tengah p{opacity:.9}
+.tengah button{border:0;background:#fff;color:#e91e63;padding:14px 40px;border-radius:30px;font-size:18px;font-weight:bold}

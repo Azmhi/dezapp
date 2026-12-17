@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#efe9e3;height:100dvh;display:flex;flex-direction:column}.top{background:#e91e63;color:#fff;padding:10px;display:flex;align-items:center;gap:10px}.foto{width:40px;height:40px;border-radius:50%;background:#fff;color:#e91e63;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px;flex-shrink:0}.top b{flex:1}.top button{background:none;border:0;color:#fff;font-size:22px}#isi{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:6px}.saya{align-self:flex-end;background:#dcf8c6;max-width:82%;padding:8px 10px;border-radius:12px 12px 2px 12px;word-break:break-word}.dia{align-self:flex-start;background:#fff;max-width:82%;padding:8px 10px;border-radius:12px 12px 12px 2px;word-break:break-word}.saya img,.dia img{max-width:210px;border-radius:8px;display:block}.centang{font-size:11px;color:#888;text-align:right}.kirim{display:flex;gap:8px;padding:8px;background:#fff}.kirim input{flex:1;padding:12px;border-radius:20px;border:1px solid #ddd;font-size:16px;min-width:0}.kirimBtn{border:0;background:#e91e63;color:#fff;border-radius:50%;width:46px;height:46px;font-size:18px;flex-shrink:0}.bawah{display:flex;gap:6px;padding:8px;background:#fff;border-top:1px solid #eee}.bawah button{flex:1;padding:12px 2px;border:0;border-radius:10px;background:#f5f5f5;font-size:13px}#emojiBar{display:none;padding:8px;background:#fff;border-top:1px solid #eee;font-size:26px}#menu{display:none;position:fixed;left:0;right:0;bottom:0;background:#fff;padding:15px;border-radius:20px 20px 0 0;z-index:99}#menu button{width:100%;padding:13px;border:0;border-radius:10px;margin-top:8px;background:#f5f5f5}#menu .batal{background:#e91e63;color:#fff}</style></head>
+<body>
+<div class="top"><span onclick="location.href='contacts.html'" style="font-size:24px">←</span><div class="foto">M</div><b>Mama devi</b><button onclick="location.href='call.html'">📹</button><button onclick="location.href='call.html'">📞</button></div>
+<div id="isi"></div>
+<div id="emojiBar"><span onclick="tambahEmoji('😊')">😊</span> <span onclick="tambahEmoji('😂')">😂</span> <span onclick="tambahEmoji('❤️')">❤️</span> <span onclick="tambahEmoji('😍')">😍</span> <span onclick="tambahEmoji('👍')">👍</span> <span onclick="tambahEmoji('🙏')">🙏</span> <span onclick="tambahEmoji('🔥')">🔥</span></div>
+<div class="kirim"><input id="teks" placeholder="Ketik pesan"><button class="kirimBtn" onclick="kirim()">➤</button></div>
+<div class="bawah"><button onclick="toggleEmoji()">😊 Emoji</button><button onclick="document.getElementById('fFoto').click()">📎 Foto</button><button onclick="document.getElementById('fKamera').click()">📷 Kamera</button><button id="micBtn" onclick="rekam()">🎤 Suara</button></div>
+<input type="file" id="fFoto" accept="image/*" hidden onchange="kirimFile(this)">
+<input type="file" id="fKamera" accept="image/*" capture="environment" hidden onchange="kirimFile(this)">
+<div id="menu"><p style="text-align:center;color:#666">Pilih aksi</p><button onclick="hapusSaya()">Hapus untuk Saya</button><button onclick="hapusSemua()">Hapus untuk Semua Orang</button><button class="batal" onclick="tutup()">Batal</button></div>
+<script>
+var kunci='dezapp_chat_Mama_devi';
+var rec=null,chunks=[],isRec=false,pilih=-1;
+function getChat(){
+var d=localStorage.getItem(kunci);
+if(d) return JSON.parse(d);
+var lama=localStorage.getItem('dezapp_chat_0812')||localStorage.getItem('dezapp_chat_000');
+if(lama) return JSON.parse(lama);
+return [];
+}
+function saveChat(c){localStorage.setItem(kunci,JSON.stringify(c));tampil();}
+function tampil(){var isi=document.getElementById('isi');isi.innerHTML='';var chat=getChat();for(var i=0;i<chat.length;i++){var m=chat[i];var div=document.createElement('div');div.className=m.dari==='saya'?'saya':'dia';if(m.hapus){div.innerHTML='Pesan ini dihapus';div.style.color='#888';div.style.fontStyle='italic';}else if(m.tipe==='gambar'){var im=document.createElement('img');im.src=m.teks;div.appendChild(im);var cc=document.createElement('div');cc.className='centang';cc.innerText=m.dari==='saya'?'✓✓':'';div.appendChild(cc);}else if(m.tipe==='suara'){var au=document.createElement('audio');au.controls=true;au.src=m.teks;au.style.maxWidth='200px';div.appendChild(au);}else{div.innerText=m.teks;var c3=document.createElement('div');c3.className='centang';c3.innerText=m.dari==='saya'?'✓✓':'';div.appendChild(c3);} (function(idx){div.onclick=function(){buka(idx);};})(i);isi.appendChild(div);}isi.scrollTop=isi.scrollHeight;}
+function simpan(dari,teks,tipe){var chat=getChat();chat.push({dari:dari,teks:teks,tipe:tipe||'teks',hapus:false});saveChat(chat);}
+function kirim(){var inp=document.getElementById('teks');var t=inp.value.trim();if(t==='')return;if(t.indexOf('temen:')===0){simpan('dia',t.replace('temen:','').trim(),'teks');}else{simpan('saya',t,'teks');}inp.value='';}
+function toggleEmoji(){var e=document.getElementById('emojiBar');e.style.display=(e.style.display==='block')?'none':'block';}
+function tambahEmoji(em){document.getElementById('teks').value+=em;document.getElementById('teks').focus();}
+function buka(i){pilih=i;document.getElementById('menu').style.display='block';}
+function tutup(){document.getElementById('menu').style.display='none';pilih=-1;}
+function hapusSaya(){if(pilih<0)return;var c=getChat();c.splice(pilih,1);saveChat(c);tutup();}
+function hapusSemua(){if(pilih<0)return;var c=getChat();c[pilih].hapus=true;c[pilih].teks='';saveChat(c);tutup();}
+function kirimFile(el){var f=el.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var img=new Image();img.onload=function(){var max=700;var w=img.width,h=img.height;if(w>max){h=h*max/w;w=max;}var cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);simpan('saya',cv.toDataURL('image/jpeg',0.7),'gambar');};img.src=r.result;};r.readAsDataURL(f);el.value='';}
+function rekam(){var btn=document.getElementById('micBtn');if(!isRec){navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){rec=new MediaRecorder(s);chunks=[];rec.ondataavailable=function(e){if(e.data.size>0)chunks.push(e.data);};rec.onstop=function(){var blob=new Blob(chunks,{type:'audio/webm'});var rd=new FileReader();rd.onload=function(){simpan('saya',rd.result,'suara');};rd.readAsDataURL(blob);s.getTracks().forEach(function(t){t.stop();});};rec.start();isRec=true;btn.innerText='⏹️ Stop';}).catch(function(){alert('Izin mic ditolak, izinkan dulu');});}else{rec.stop();isRec=false;btn.innerText='🎤 Suara';}}
+document.getElementById('teks').addEventListener('keypress',function(e){if(e.key==='Enter')kirim();});
+tampil();
+</script></body></html>

@@ -1,0 +1,67 @@
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #efe9e3;
+}
+.pink {
+  background: #e91e63;
+  color: #fff;
+  padding: 14px;
+  font-weight: bold;
+  font-size: 18px;
+}
+#btnKembali {
+  cursor: pointer;
+}
+.tambah {
+  background: #fff;
+  margin: 10px;
+  padding: 15px;
+  border-radius: 12px;
+}
+.tambah label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+  font-size: 14px;
+}
+.tambah input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px;
+  margin-top: 5px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 16px;
+}
+.tambah button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  border: 0;
+  border-radius: 20px;
+  background: #e91e63;
+  color: #fff;
+  font-weight: bold;
+}
+#pesan {
+  color: red;
+  text-align: center;
+  min-height: 20px;
+}
+.kontakItem {
+  background: #fff;
+  margin: 8px 10px;
+  padding: 12px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.kontakItem button {
+  background: #e91e63;
+  color: #fff;
+  border: 0;
+  padding: 7px 16px;
+  border-radius: 20px;
+}

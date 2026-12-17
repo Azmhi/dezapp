@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">DezApp</string>
+    <string name="title_activity_main">DezApp</string>
+    <string name="package_name">com.dezapp.wa</string>
+    <string name="custom_url_scheme">com.dezapp.wa</string>
+</resources>

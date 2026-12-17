@@ -1,0 +1,54 @@
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #111;
+  color: #fff;
+}
+.layar {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+#namaCall {
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0;
+}
+#statusCall {
+  color: #ccc;
+}
+#avatar {
+  font-size: 80px;
+  margin: 20px;
+}
+#videoCall {
+  display: none;
+  width: 90%;
+  max-width: 400px;
+  border-radius: 12px;
+  background: #000;
+  margin: 10px 0;
+}
+.tombol {
+  display: flex;
+  gap: 12px;
+  background: #222;
+  padding: 15px;
+  border-radius: 30px;
+  margin-top: 20px;
+}
+.tombol button {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: 0;
+  font-size: 20px;
+  cursor: pointer;
+}
+#btnAkhiri {
+  background: red;
+  color: #fff;
+}

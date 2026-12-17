@@ -1,0 +1,55 @@
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #efe9e3;
+  display: flex;
+  justify-content: center;
+  padding-top: 40px;
+}
+.kotak {
+  background: #fff;
+  width: 90%;
+  max-width: 380px;
+  padding: 20px;
+  border-radius: 15px;
+}
+.kotak h1 {
+  color: #e91e63;
+  text-align: center;
+  margin: 0;
+}
+.kotak p {
+  text-align: center;
+  color: #666;
+}
+.kotak label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+  font-size: 14px;
+}
+.kotak input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin-top: 5px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 16px;
+}
+.kotak button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+  border: 0;
+  border-radius: 20px;
+  background: #e91e63;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+}
+#pesan {
+  color: red;
+  text-align: center;
+  min-height: 20px;
+}
